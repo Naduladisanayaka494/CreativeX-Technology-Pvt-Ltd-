@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { getSupabaseClient, isSupabaseConfigured, publicConfig } from '../lib/supabase';
+import { getAppBaseUrl, getSupabaseClient, isSupabaseConfigured, publicConfig } from '../lib/supabase';
 
 interface AuthContextValue {
   user: User | null;
@@ -82,7 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'facebook',
       options: {
-        redirectTo: `${window.location.origin}/`,
+        redirectTo: getAppBaseUrl(),
       },
     });
     if (error) throw new Error(error.message);

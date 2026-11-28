@@ -19,7 +19,7 @@ import {
 } from '../lib/api';
 import { launchWhatsAppEmbeddedSignup } from '../lib/meta-sdk';
 import { formatRelativeTime } from '../lib/reply-policy';
-import { publicConfig } from '../lib/supabase';
+import { getOAuthCallbackUrl, publicConfig } from '../lib/supabase';
 import { useWorkspace } from '../context/WorkspaceContext';
 import type { PendingDiscoverySession, Platform } from '../types/domain';
 
@@ -53,7 +53,7 @@ export function ChannelsView({
   const [verifyingSandbox, setVerifyingSandbox] = useState(false);
 
   const canManageChannels = currentRole === 'admin' || currentRole === 'marketing';
-  const redirectUri = `${window.location.origin}/oauth/callback`;
+  const redirectUri = getOAuthCallbackUrl();
 
   // Handle Meta OAuth redirect callback (?code=...&state=...)
   useEffect(() => {

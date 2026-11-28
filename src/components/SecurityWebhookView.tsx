@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, Lock, ShieldCheck, Webhook } from 'lucide-react';
-import { publicConfig } from '../lib/supabase';
+import { getOAuthCallbackUrl, publicConfig } from '../lib/supabase';
 import { useWorkspace } from '../context/WorkspaceContext';
 
 export function SecurityWebhookView() {
@@ -15,7 +15,7 @@ export function SecurityWebhookView() {
     ? `${publicConfig.supabaseUrl}/functions/v1/data-deletion`
     : 'https://<project-ref>.supabase.co/functions/v1/data-deletion';
 
-  const oauthRedirectUrl = `${window.location.origin}/oauth/callback`;
+  const oauthRedirectUrl = getOAuthCallbackUrl();
 
   const copyValue = async (key: string, value: string) => {
     await navigator.clipboard.writeText(value);

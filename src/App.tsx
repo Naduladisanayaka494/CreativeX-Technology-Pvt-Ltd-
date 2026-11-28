@@ -37,15 +37,16 @@ function AppShell() {
     state: string;
   } | null>(null);
 
-  // Detect Meta OAuth redirect callback (/oauth/callback?code=...&state=...)
+  // Detect Meta Channel OAuth redirect callback (?code=...&state=<csprng>) on root or /oauth/callback
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const code = params.get('code');
     const state = params.get('state');
-    if (window.location.pathname.startsWith('/oauth/callback') && code && state) {
+    const isCallbackPath = window.location.pathname.endsWith('/oauth/callback');
+    if (code && state && (isCallbackPath || state.length >= 32)) {
       setOAuthCallbackParams({ code, state });
       setTab('channels');
-      window.history.replaceState({}, document.title, '/');
+      window.history.replaceState({}, document.title, import.meta.env.BASE_URL || '/');
     }
   }, []);
 

@@ -12,6 +12,35 @@ export const publicConfig = {
     (typeof window !== 'undefined' ? window.location.origin : ''),
 };
 
+export function getAppBaseUrl(): string {
+  if (typeof window === 'undefined') {
+    return publicConfig.appUrl;
+  }
+  const basePath = import.meta.env.BASE_URL || '/';
+  const normalizedBase = basePath.endsWith('/') ? basePath : `${basePath}/`;
+  return `${window.location.origin}${normalizedBase}`;
+}
+
+export function getOAuthCallbackUrl(): string {
+  if (typeof window === 'undefined') {
+    return publicConfig.appUrl;
+  }
+  const basePath = import.meta.env.BASE_URL || '/';
+  // On subpath hosts like GitHub Pages, redirect directly to the app base URL to avoid static 404s.
+  if (basePath !== '/') {
+    return getAppBaseUrl();
+  }
+  return `${window.location.origin}/oauth/callback`;
+}
+
+export function isMetaChannelOAuthCallback(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get('code');
+  const state = params.get('state');
+  return Boolean(code && state && state.length >= 32);
+}
+
 export const isSupabaseConfigured = Boolean(
   publicConfig.supabaseUrl &&
     publicConfig.supabaseAnonKey &&
@@ -31,7 +60,8 @@ export function getSupabaseClient(): SupabaseClient {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
-        detectSessionInUrl: true,
+        // Prevent Supabase Auth PKCE handler from consuming Meta Channel OAuth ?code=&state= callbacks
+        detectSessionInUrl: !isMetaChannelOAuthCallback(),
       },
     });
   }
