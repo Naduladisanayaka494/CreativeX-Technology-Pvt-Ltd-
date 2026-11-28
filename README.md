@@ -15,32 +15,7 @@ See [TECHNICAL_PROPOSAL.md](./TECHNICAL_PROPOSAL.md) for the complete architectu
 - **Webhook Verification & Idempotency:** `meta-webhook` supports Meta's `GET` challenge verification and `POST` raw unparsed body `x-hub-signature-256` HMAC-SHA256 verification using constant-time comparison, paired with `UNIQUE (account_id, external_message_id)` and advisory-locked atomic ingestion.
 - **Outbound Send Safety & 24-Hour Window:** Enforces Meta's 24-hour customer service reply window on direct messages prior to calling Graph API, requires an explicit confirmation dialog with a client-generated UUID `operation_id`, and marks timeouts / `5xx` responses as `uncertain` with a server-side lock to prevent duplicate sends.
 
-## Repository Layout
 
-```text
-├── src/
-│   ├── components/
-│   │   ├── AuthScreen.tsx            # Email/Password + Continue with Facebook (Supabase Auth)
-│   │   ├── WorkspaceGate.tsx         # Multi-tenant workspace onboarding
-│   │   ├── ChannelsView.tsx          # Direct FB/IG/WA connect buttons, confirm modal, WA sandbox fallback
-│   │   ├── InboxView.tsx             # Unified inbox, 24h window guard, confirm send modal, uncertain resolver
-│   │   ├── TeamSettingsView.tsx      # Workspace settings, RBAC members, permission matrix, saved replies
-│   │   └── SecurityWebhookView.tsx   # Callback URLs, verified webhook logs, audit logs
-│   ├── context/                      # AuthContext & WorkspaceContext (Realtime + RLS)
-│   ├── lib/                          # Supabase client, Edge Function API client, Meta JS SDK, 24h policy
-│   └── types/                        # Domain TypeScript interfaces
-├── supabase/
-│   ├── migrations/                   # Normalized multi-tenant schema, strict RLS, atomic RPCs, Realtime
-│   └── functions/
-│       ├── _shared/                  # Web Crypto HMAC/AES-GCM, reply policy, webhook parser, Meta Graph client
-│       ├── meta-oauth/               # Single-use CSRF state, code exchange, discovery confirm, WA sandbox
-│       ├── meta-webhook/             # GET challenge & POST raw-body HMAC webhook ingestion
-│       ├── inbox-actions/            # Channel sync, 24h-guarded idempotent send, uncertain lock resolver
-│       └── data-deletion/            # Meta signed_request Data Deletion Callback URL
-├── tests/                            # PGlite PostgreSQL RLS, HMAC webhook, 24h policy, secret-hygiene suites
-├── TECHNICAL_PROPOSAL.md             # Full 6-section architecture & Firebase migration document
-└── .github/workflows/ci.yml          # Automated typecheck, tests, and production build
-```
 
 ## Local Development & Verification
 
