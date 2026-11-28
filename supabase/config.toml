@@ -1,0 +1,24 @@
+project_id = "omniconnect"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+enabled = true
+site_url = "http://localhost:5173"
+additional_redirect_urls = ["http://localhost:5173/auth/callback"]
+
+[functions.meta-webhook]
+verify_jwt = false
+
+[functions.data-deletion]
+verify_jwt = false
+
+[functions.meta-oauth]
+verify_jwt = true
+
+[functions.inbox-actions]
+verify_jwt = true
