@@ -1,7 +1,5 @@
 -- OmniConnect Multi-Tenant Schema, Row-Level Security, and Idempotency Primitives
 
-create extension if not exists pgcrypto;
-
 -- 1. Workspaces & Membership
 create table public.workspaces (
   id uuid primary key default gen_random_uuid(),
