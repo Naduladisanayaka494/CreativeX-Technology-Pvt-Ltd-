@@ -33,11 +33,11 @@ jobs:
       - name: Build production SPA for GitHub Pages
         env:
           VITE_BASE_PATH: /CreativeX-Technology-Pvt-Ltd-/
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
-          VITE_META_APP_ID: ${{ vars.VITE_META_APP_ID }}
-          VITE_META_GRAPH_VERSION: ${{ vars.VITE_META_GRAPH_VERSION || 'v21.0' }}
-          VITE_META_WA_EMBEDDED_CONFIG_ID: ${{ vars.VITE_META_WA_EMBEDDED_CONFIG_ID }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
+          VITE_META_APP_ID: ${{ vars.VITE_META_APP_ID || secrets.VITE_META_APP_ID }}
+          VITE_META_GRAPH_VERSION: ${{ vars.VITE_META_GRAPH_VERSION || secrets.VITE_META_GRAPH_VERSION || 'v21.0' }}
+          VITE_META_WA_EMBEDDED_CONFIG_ID: ${{ vars.VITE_META_WA_EMBEDDED_CONFIG_ID || secrets.VITE_META_WA_EMBEDDED_CONFIG_ID }}
           VITE_APP_URL: https://naduladisanayaka494.github.io/CreativeX-Technology-Pvt-Ltd-/
         run: npm run build
 
